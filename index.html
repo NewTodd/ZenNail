@@ -47,6 +47,39 @@
   }
   </script>
 
+  <!-- =========================================================
+       SEASON
+       The nail ideas and greeting change by themselves with the date
+       (Lexington time):
+         Spring = Mar–May        Summer = Jun–Aug       Fall = Sep–Oct
+         Thanksgiving = Nov 1 through Thanksgiving Day
+         Christmas = day after Thanksgiving through Dec 26
+         Winter = Dec 27–Feb
+       To lock one season, put "spring", "summer", "fall",
+       "thanksgiving", "christmas" or "winter" between the quotes.
+       Leave "" for automatic.
+       ========================================================= -->
+  <script>
+    const SEASON_OVERRIDE = "";
+
+    (function () {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date()).reduce(function (o, x) { o[x.type] = Number(x.value); return o; }, {});
+      var m = p.month, d = p.day;
+      var nov1 = new Date(Date.UTC(p.year, 10, 1)).getUTCDay();
+      var thanksgiving = 1 + ((4 - nov1 + 7) % 7) + 21;      // 4th Thursday of November
+      var season;
+      if (m === 11 && d <= thanksgiving) season = "thanksgiving";
+      else if ((m === 11 && d > thanksgiving) || (m === 12 && d <= 26)) season = "christmas";
+      else if (m >= 3 && m <= 5) season = "spring";
+      else if (m >= 6 && m <= 8) season = "summer";
+      else if (m >= 9 && m <= 10) season = "fall";
+      else season = "winter";
+      var allowed = ["spring", "summer", "fall", "thanksgiving", "christmas", "winter"];
+      document.documentElement.setAttribute("data-season", allowed.indexOf(SEASON_OVERRIDE) > -1 ? SEASON_OVERRIDE : season);
+    })();
+  </script>
+
   <style>
     /* ---------- Colors: the same plain look as the Gloomin GO POS ---------- */
     :root {
@@ -102,8 +135,8 @@
     .hero .lead { font-size: 19px; color: var(--ink2); }
     .hero .where { font-size: 17px; font-weight: 600; }
     .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-    .hero-photo { flex: 1 1 340px; min-height: 320px; border-radius: 18px; overflow: hidden; background: var(--line); position: relative; }
-    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hand { flex: 1 1 380px; min-height: 340px; border-radius: 22px; background: #FDF2F2; position: relative; overflow: hidden;
+            display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding-bottom: 40px; }
 
     /* Open now / Closed now */
     .open-status { align-self: flex-start; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700; margin: 0; }
@@ -156,6 +189,45 @@
     footer { background: #fff; padding: 28px 0; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 15px; color: var(--ink2); }
 
+    /* ---------- Season greeting + nail art ---------- */
+    .season-pill { align-self: flex-start; background: #FEE2E2; color: #991B1B; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700; margin: 0; }
+    .season-pill:empty { display: none; }
+    .nail { position: relative; display: block; width: 64px; height: 96px; border-radius: 50% 50% 44% 44% / 64% 64% 36% 36%;
+            overflow: hidden; border: 2px solid #fff; box-shadow: 0 8px 18px rgba(127,29,29,.18); }
+    .nail .art { position: absolute; }
+    .nail .shine { position: absolute; left: 22%; top: 10%; width: 22%; height: 46%; border-radius: 50%; background: rgba(255,255,255,.45); }
+    .finger { display: flex; flex-direction: column; align-items: center; transform-origin: bottom center; animation: bob 3s ease-in-out infinite; }
+    .finger .tip { display: block; margin-top: -30px; border-radius: 30px 30px 10px 10px; position: relative; z-index: -1;
+                   background: linear-gradient(90deg, #E8B9A0, #F3CDB8 45%, #E3AE93); }
+    @keyframes bob { 50% { transform: translateY(-12px) rotate(var(--r)); } }
+    .sparkle { position: absolute; background: #F59E0B; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+               animation: sparkle 2.4s ease-in-out infinite; }
+    @keyframes sparkle { 0%,100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+    .ideas-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 16px 0; }
+    .ideas-head span { font-size: 16px; color: var(--muted); }
+    .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .idea { background: #fff; border-radius: 20px; padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .idea b { font-size: 16px; text-align: center; }
+
+    @media (prefers-reduced-motion: reduce) { .finger, .sparkle { animation: none; } .sparkle { opacity: .8; } }
+
+    @media (max-width: 600px) {
+      .hand { min-height: 300px; gap: 6px; zoom: .82; }
+    }
+    @media (max-width: 600px) { .xmas-lights i:nth-child(n+13) { display: none; } }
+
+    .christmas .snow { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .snow span { position: absolute; top: -20px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.25); animation: snowfall linear infinite; }
+    @keyframes snowfall { to { transform: translate(24px, 380px) rotate(240deg); opacity: 0; } }
+
+    .christmas .xmas-greeting {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: #FEE2E2; color: #991B1B; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700;
+    }
+    .christmas .hero { box-shadow: inset 0 4px 0 #C8311C; }
+
+    @media (prefers-reduced-motion: reduce) { .xmas-lights i, .snow span { animation: none; } .snow { display: none !important; } }
+
     @media (max-width: 600px) {
       .hero { padding: 24px; }
       .btn { padding: 14px 20px; font-size: 17px; }
@@ -178,6 +250,7 @@
       </a>
       <nav aria-label="Sections">
         <a class="pill-link" href="#hours">Hours</a>
+        <a class="pill-link" href="#ideas">Nail ideas</a>
         <a class="pill-link" href="#services">Prices</a>
         <a class="pill-link" href="#visit">Visit us</a>
       </nav>
@@ -190,17 +263,19 @@
     <section class="card hero">
       <div class="hero-text">
         <p id="open-status" class="open-status"></p>
+        <p class="season-pill" id="season-pill"></p>
         <h1>Zen Nails in Lexington, TN</h1>
-        <p class="lead">Manicures, pedicures and nail enhancements in a calm, clean salon. Walk-ins welcome.</p>
+        <p class="lead"><span id="season-line"></span>Manicures, pedicures and nail enhancements in a calm, clean salon. Walk-ins welcome.</p>
         <p class="where">596 West Church Street · (731) 798-0943</p>
         <div class="cta">
           <a class="btn red" href="tel:+17317980943">Call now</a>
-          <a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351">Get directions</a>
+          <a class="btn dark" href="#ideas">See nail ideas</a>
           <a class="btn" href="#services">View prices</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351">Get directions</a>
           <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr">Facebook</a>
         </div>
       </div>
-      <div class="hero-photo"><img src="hero.jpg" alt="Inside Zen Nail salon"></div>
+      <div class="hand" id="hand" aria-hidden="true"></div>
     </section>
 
     <!-- Hours -->
@@ -220,6 +295,15 @@
         <p>No appointment needed. Call ahead if you'd like to check the wait.</p>
         <a class="btn white" href="tel:+17317980943">(731) 798-0943</a>
       </div>
+    </section>
+
+    <!-- Nail ideas for this season (filled in from NAIL_IDEAS below) -->
+    <section id="ideas">
+      <div class="ideas-head">
+        <h2 id="ideas-title">Nail ideas</h2>
+        <span>Nail art prices are different based on the complexity of the design · ask your nail tech</span>
+      </div>
+      <div class="ideas" id="ideas-list"></div>
     </section>
 
     <!-- Prices -->
@@ -295,10 +379,11 @@
     <section id="visit">
       <h2 style="margin: 16px 0">Inside Zen Nails</h2>
       <div class="gallery">
-        <button type="button" onclick="openPhoto(0)" aria-label="Open photo: green neon wall"><img src="Gallery1.jpeg" alt="Green neon wall" loading="lazy"></button>
-        <button type="button" onclick="openPhoto(1)" aria-label="Open photo: nail polish wall"><img src="Gallery2.jpeg" alt="Nail polish wall" loading="lazy"></button>
-        <button type="button" onclick="openPhoto(2)" aria-label="Open photo: more polish shelves"><img src="Gallery3.jpeg" alt="More polish shelves" loading="lazy"></button>
-        <button type="button" onclick="openPhoto(3)" aria-label="Open photo: pedicure chairs"><img src="Gallery4.jpeg" alt="Pedicure chairs row" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(0)" aria-label="Open photo: inside the salon"><img src="hero.jpg" alt="Inside Zen Nail salon" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(1)" aria-label="Open photo: green neon wall"><img src="Gallery1.jpeg" alt="Green neon wall" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(2)" aria-label="Open photo: nail polish wall"><img src="Gallery2.jpeg" alt="Nail polish wall" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(3)" aria-label="Open photo: more polish shelves"><img src="Gallery3.jpeg" alt="More polish shelves" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(4)" aria-label="Open photo: pedicure chairs"><img src="Gallery4.jpeg" alt="Pedicure chairs row" loading="lazy"></button>
       </div>
 
       <div class="card visit" style="margin-top:16px">
@@ -360,11 +445,113 @@
 
   /* ---------------- No need to edit below this line ---------------- */
 
+  // ----- Nail ideas for each season -----
+  // Each nail: name + "bg" (its colors) + optional "art" (a small picture on top). Change names or colors any time.
+  const SNOWFLAKE_ART = "left:50%;top:52%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(transparent 0deg 13deg, #fff 13deg 17deg, transparent 30deg 43deg, #fff 43deg 47deg, transparent 60deg 73deg, #fff 73deg 77deg, transparent 90deg 103deg, #fff 103deg 107deg, transparent 120deg 133deg, #fff 133deg 137deg, transparent 150deg 163deg, #fff 163deg 167deg, transparent 180deg 193deg, #fff 193deg 197deg, transparent 210deg 223deg, #fff 223deg 227deg, transparent 240deg 253deg, #fff 253deg 257deg, transparent 270deg 283deg, #fff 283deg 287deg, transparent 300deg 313deg, #fff 313deg 317deg, transparent 330deg 343deg, #fff 343deg 347deg, transparent 0)";
+  const CHROME = (dark, mid, light, shine) => "linear-gradient(115deg," + dark + " 0," + mid + " 18%," + light + " 32%," + shine + " 38%," + mid + " 48%," + dark + " 64%," + light + " 80%," + dark + " 100%)";
+  const GLITTER = (base1, base2, fleck) => "radial-gradient(#fff 1.2px, transparent 1.8px) 0 0/7px 7px, radial-gradient(" + fleck + " 1.4px, transparent 2px) 3px 4px/8px 8px, radial-gradient(#FDE68A 1px, transparent 1.5px) 5px 1px/11px 11px, linear-gradient(160deg," + base1 + "," + base2 + ")";
+
+  const NAIL_IDEAS = {
+    christmas: {
+      title: "Holiday nail ideas", greeting: "🎄 Merry Christmas! Gift cards make the perfect present",
+      line: "Red glitter, cat-eye, chrome, candy canes and snowflakes. ",
+      nails: [
+        { name: "Red glitter",    bg: GLITTER("#EF4444", "#7F1D1D", "#FCA5A5") },
+        { name: "Candy cane",     bg: "repeating-linear-gradient(135deg,#fff 0 7px,#DC2626 7px 13px)" },
+        { name: "Snowflake",      bg: "linear-gradient(160deg,#1E3A8A,#0B1B33)", art: SNOWFLAKE_ART },
+        { name: "Red cat-eye",    bg: "linear-gradient(118deg,#3B0A0A 0,#7F1D1D 30%,#F87171 44%,#FFE4E6 49%,#F87171 54%,#7F1D1D 68%,#3B0A0A 100%)" },
+        { name: "Green chrome",   bg: CHROME("#052E16", "#15803D", "#86EFAC", "#F0FDF4") },
+        { name: "Red chrome",     bg: CHROME("#450A0A", "#B91C1C", "#FCA5A5", "#FFF1F2") },
+        { name: "Christmas tree", bg: "#fff", art: "left:50%;bottom:16%;width:62%;height:62%;transform:translateX(-50%);background:radial-gradient(#DC2626 2px,transparent 2.6px) 0 0/9px 10px,#16A34A;clip-path:polygon(50% 0,100% 100%,0 100%)" }
+      ]
+    },
+    winter: {
+      title: "Winter nail ideas", greeting: "❄️ Hello, winter",
+      line: "Icy chrome, silver sparkle and soft milky whites. ",
+      nails: [
+        { name: "Icy chrome",     bg: CHROME("#0C4A6E", "#38BDF8", "#BAE6FD", "#F0F9FF") },
+        { name: "Silver glitter", bg: GLITTER("#E5E7EB", "#6B7280", "#D1D5DB") },
+        { name: "Snowflake",      bg: "linear-gradient(160deg,#93C5FD,#1E3A8A)", art: SNOWFLAKE_ART },
+        { name: "Milky white",    bg: "linear-gradient(160deg,#fff,#E2E8F0)" },
+        { name: "Burgundy",       bg: "linear-gradient(160deg,#9F1239,#4C0519)" },
+        { name: "Pink cat-eye",   bg: "linear-gradient(118deg,#500724 0,#9D174D 30%,#F9A8D4 44%,#FFF1F2 49%,#F9A8D4 54%,#9D174D 68%,#500724 100%)" }
+      ]
+    },
+    spring: {
+      title: "Spring nail ideas", greeting: "🌸 Fresh spring colors are here",
+      line: "Pastels, florals and soft pink French tips. ",
+      nails: [
+        { name: "Pink French",  bg: "linear-gradient(#F9A8D4 0 24%,#FCE7F3 24%)" },
+        { name: "Daisy",        bg: "#DDD6FE", art: "left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#FACC15 0 15%,transparent 16%),radial-gradient(circle at 50% 18%,#fff 0 16%,transparent 17%),radial-gradient(circle at 50% 82%,#fff 0 16%,transparent 17%),radial-gradient(circle at 18% 50%,#fff 0 16%,transparent 17%),radial-gradient(circle at 82% 50%,#fff 0 16%,transparent 17%),radial-gradient(circle at 27% 27%,#fff 0 14%,transparent 15%),radial-gradient(circle at 73% 27%,#fff 0 14%,transparent 15%),radial-gradient(circle at 27% 73%,#fff 0 14%,transparent 15%),radial-gradient(circle at 73% 73%,#fff 0 14%,transparent 15%)" },
+        { name: "Lavender",     bg: "linear-gradient(160deg,#C4B5FD,#8B5CF6)" },
+        { name: "Mint",         bg: "linear-gradient(160deg,#A7F3D0,#34D399)" },
+        { name: "Pink ombre",   bg: "linear-gradient(#FDF2F8,#F472B6)" },
+        { name: "Pearl glaze",  bg: "linear-gradient(115deg,#FDF2F8 0,#fff 30%,#FCE7F3 45%,#E0E7FF 60%,#fff 80%,#FDF2F8 100%)" }
+      ]
+    },
+    summer: {
+      title: "Summer nail ideas", greeting: "☀️ Sandal season: book your pedicure",
+      line: "Bright corals, sunset ombre and ocean blues. ",
+      nails: [
+        { name: "Neon coral",    bg: "linear-gradient(160deg,#FDA4AF,#F43F5E)" },
+        { name: "Sunset ombre",  bg: "linear-gradient(#FDE047,#FB923C 45%,#EC4899)" },
+        { name: "Ocean blue",    bg: "linear-gradient(160deg,#67E8F9,#0EA5E9 50%,#1E3A8A)" },
+        { name: "Watermelon",    bg: "radial-gradient(#111 1.6px,transparent 2.2px) 4px 30px/12px 12px,linear-gradient(#16A34A 0 14%,#F0FDF4 14% 20%,#FB7185 20%)" },
+        { name: "Lemon",         bg: "linear-gradient(160deg,#FEF08A,#FACC15)" },
+        { name: "Glazed chrome", bg: "linear-gradient(115deg,#FDF2F8 0,#fff 30%,#FCE7F3 45%,#E0E7FF 60%,#fff 80%,#FDF2F8 100%)" }
+      ]
+    },
+    fall: {
+      title: "Fall nail ideas", greeting: "🍂 Cozy fall shades now in",
+      line: "Burnt orange, plaid, tortoiseshell and gold chrome. ",
+      nails: [
+        { name: "Burnt orange",  bg: "linear-gradient(160deg,#FB923C,#C2410C)" },
+        { name: "Plaid",         bg: "repeating-linear-gradient(0deg,rgba(120,53,15,.5) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,rgba(120,53,15,.5) 0 6px,transparent 6px 14px),#D97706" },
+        { name: "Tortoiseshell", bg: "radial-gradient(circle at 30% 30%,#78350F 0 12%,transparent 13%),radial-gradient(circle at 70% 55%,#451A03 0 14%,transparent 15%),radial-gradient(circle at 40% 78%,#92400E 0 10%,transparent 11%),linear-gradient(160deg,#D97706,#92400E)" },
+        { name: "Olive",         bg: "linear-gradient(160deg,#6B7A3A,#3F4A1F)" },
+        { name: "Burgundy",      bg: "linear-gradient(160deg,#9F1239,#4C0519)" },
+        { name: "Gold chrome",   bg: CHROME("#713F12", "#CA8A04", "#FDE047", "#FEF9C3") }
+      ]
+    }
+  };
+  NAIL_IDEAS.thanksgiving = Object.assign({}, NAIL_IDEAS.fall, { greeting: "🦃 Happy Thanksgiving from Zen Nail!" });
+
+  (function () {
+    const season = NAIL_IDEAS[document.documentElement.getAttribute("data-season")] || NAIL_IDEAS.winter;
+    document.getElementById("season-pill").textContent = season.greeting;
+    document.getElementById("season-line").textContent = season.line;
+    document.getElementById("ideas-title").textContent = season.title;
+
+    const nailHtml = (n, w, h) =>
+      '<span class="nail" style="width:' + w + 'px;height:' + h + 'px;background:' + n.bg + '">' +
+      (n.art ? '<span class="art" style="' + n.art + '"></span>' : "") + '<span class="shine"></span></span>';
+
+    // Ideas list
+    document.getElementById("ideas-list").innerHTML = season.nails.map(n =>
+      '<div class="idea">' + nailHtml(n, 64, 96) + "<b>" + n.name + "</b></div>").join("");
+
+    // The hand in the intro: 5 fingertips with this season's nails, plus sparkles
+    const tilts = [-14, -5, 0, 5, 12], tips = [70, 116, 134, 118, 80];
+    let hand = "";
+    [[8, 16], [88, 12], [16, 52], [92, 48], [50, 8], [72, 22], [28, 26]].forEach(([x, y], i) => {
+      const size = 10 + (i % 3) * 4;
+      hand += '<span class="sparkle" style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + (i * .4) + 's"></span>';
+    });
+    for (let i = 0; i < 5; i++) {
+      const n = season.nails[[0, 1, 3, 4, 2][i] % season.nails.length];
+      const small = i === 0 || i === 4;
+      hand += '<span class="finger" style="--r:' + tilts[i] + 'deg;transform:rotate(' + tilts[i] + 'deg);animation-duration:' + (3 + i * .3) + 's;animation-delay:-' + (i * .6) + 's">' +
+              nailHtml(n, small ? 50 : 60, small ? 74 : 88) +
+              '<span class="tip" style="width:' + (small ? 62 : 72) + 'px;height:' + tips[i] + 'px"></span></span>';
+    }
+    document.getElementById("hand").innerHTML = hand;
+  })();
+
   // Year in the footer
   document.getElementById("y").textContent = new Date().getFullYear();
 
   // ----- Photo viewer -----
-  const PHOTOS = ["Gallery1.jpeg", "Gallery2.jpeg", "Gallery3.jpeg", "Gallery4.jpeg"];
+  const PHOTOS = ["hero.jpg", "Gallery1.jpeg", "Gallery2.jpeg", "Gallery3.jpeg", "Gallery4.jpeg"];
   let photoIndex = 0;
   function showPhoto() { document.getElementById("lightbox-img").src = PHOTOS[photoIndex]; }
   function openPhoto(i) {
