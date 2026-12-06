@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Zen Nail In Lexington, TN</title>
   <meta name="description" content="Zen Nail in Lexington, TN. Manicures, pedicures, nail enhancements. Walk-ins welcome. Call (731) 798-0943.">
-  <link rel="canonical" href="https://zennailtn.com/lexington/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://zennailinlexingtontn.com/">
   <link rel="icon" type="image/png" href="logo.png" sizes="32x32">
   <link rel="apple-touch-icon" href="logo.png">
   <meta property="og:title" content="Zen Nail – Lexington, TN">
   <meta property="og:description" content="Walk-ins welcome · Call (731) 798-0943">
-  <meta property="og:image" content="https://zennailtn.com/lexington/hero.jpg">
-  <meta property="og:url" content="https://zennailtn.com/lexington/">
+  <meta property="og:image" content="https://zennailinlexingtontn.com/hero.jpg">
+  <meta property="og:url" content="https://zennailinlexingtontn.com/">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- LocalBusiness schema -->
+  <!-- Google business info -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "NailSalon",
     "name": "Zen Nail - Lexington",
-    "image": "https://zennailtn.com/lexington/hero.jpg",
-    "@id": "https://zennailtn.com/lexington/",
-    "url": "https://zennailtn.com/lexington/",
+    "image": "https://zennailinlexingtontn.com/hero.jpg",
+    "@id": "https://zennailinlexingtontn.com/",
+    "url": "https://zennailinlexingtontn.com/",
     "telephone": "+17317980943",
     "priceRange": "$$",
     "address": {
@@ -40,508 +41,293 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" }
     ],
     "sameAs": [
-      "https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr",
-      "https://zennailtn.com/"
+      "https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr"
     ],
     "description": "Zen Nail in Lexington, TN offers manicures, pedicures, and nail enhancements in a relaxing spa environment. Walk-ins welcome!"
   }
   </script>
 
-  <!-- =========================================================
-       SEASONAL LOOK
-       The site picks its look automatically from today's date:
-         Spring       = Mar–May
-         Summer       = Jun–Aug
-         Fall         = Sep–Oct
-         Thanksgiving = Nov 1 through Thanksgiving Day (turkeys!)
-         Christmas    = day after Thanksgiving through Dec 26
-         Winter       = Dec 27–Feb
-       To lock in one look, put "spring", "summer", "fall",
-       "thanksgiving", "christmas" or "winter" between the quotes
-       below. Leave it "" for automatic.
-       To turn off the moving effects (leaves, turkeys, snow,
-       lights), change true to false.
-       ========================================================= -->
-  <script>
-    const SEASON_OVERRIDE = "";
-    const SEASON_EFFECTS = true;
-
-    (function () {
-      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
-        .formatToParts(new Date()).reduce(function (o, p) { o[p.type] = Number(p.value); return o; }, {});
-      var y = parts.year, m = parts.month, d = parts.day;
-
-      // Thanksgiving = 4th Thursday of November
-      var nov1 = new Date(Date.UTC(y, 10, 1)).getUTCDay();
-      var thanksgiving = 1 + ((4 - nov1 + 7) % 7) + 21;
-
-      var auto;
-      if (m === 11 && d <= thanksgiving) auto = "thanksgiving";
-      else if ((m === 11 && d > thanksgiving) || (m === 12 && d <= 26)) auto = "christmas";
-      else if (m >= 3 && m <= 5) auto = "spring";
-      else if (m >= 6 && m <= 8) auto = "summer";
-      else if (m >= 9 && m <= 11) auto = "fall";
-      else auto = "winter";
-
-      var allowed = ["spring", "summer", "fall", "thanksgiving", "christmas", "winter"];
-      var s = allowed.indexOf(SEASON_OVERRIDE) > -1 ? SEASON_OVERRIDE : auto;
-      document.documentElement.setAttribute("data-season", s);
-      if (!SEASON_EFFECTS) document.documentElement.setAttribute("data-effects", "off");
-      if ("IntersectionObserver" in window) document.documentElement.classList.add("js-anim");
-    })();
-  </script>
-
   <style>
-    /* ---------- Season color palettes ---------- */
-    html[data-season="fall"] {
-      --bg:#fbf4ea; --accent:#b8541f; --accent-deep:#5e2a14; --accent-soft:#f8e6d3;
-      --hero-top:rgba(255, 214, 160, .30); --hero-bottom:rgba(120, 45, 15, .88);
+    /* ---------- Colors: the same plain look as the Gloomin GO POS ---------- */
+    :root {
+      --page: #F4F4F5; --card: #FFFFFF; --ink: #18181B; --ink2: #3F3F46; --muted: #52525B;
+      --line: #E4E4E7; --accent: #C8311C; --open-bg: #DCFCE7; --open-fg: #14532D;
+      --closed-bg: #FEE2E2; --closed-fg: #991B1B;
     }
-    html[data-season="thanksgiving"] {
-      --bg:#fbf3e8; --accent:#a8461b; --accent-deep:#4f2412; --accent-soft:#f6e2cc;
-      --hero-top:rgba(255, 200, 130, .30); --hero-bottom:rgba(110, 40, 12, .90);
-    }
-    html[data-season="christmas"] {
-      --bg:#fdf8f4; --accent:#b3202a; --accent-deep:#1d5e3a; --accent-soft:#fbe6e6;
-      --hero-top:rgba(255, 235, 235, .25); --hero-bottom:rgba(120, 16, 26, .90);
-    }
-    html[data-season="winter"] {
-      --bg:#f3f6fa; --accent:#2f6496; --accent-deep:#16304d; --accent-soft:#e1ebf5;
-      --hero-top:rgba(225, 238, 252, .30); --hero-bottom:rgba(22, 52, 88, .88);
-    }
-    html[data-season="spring"] {
-      --bg:#fcf6f8; --accent:#c04f7c; --accent-deep:#6e2445; --accent-soft:#f9e3ec;
-      --hero-top:rgba(255, 226, 238, .30); --hero-bottom:rgba(176, 66, 112, .86);
-    }
-    html[data-season="summer"] {
-      --bg:#fffaf1; --accent:#e0622c; --accent-deep:#0e6c6c; --accent-soft:#fde8d9;
-      --hero-top:rgba(255, 228, 150, .30); --hero-bottom:rgba(226, 92, 52, .86);
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.45; }
+    a { color: var(--ink); }
+    a:hover { color: var(--accent); }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { font-size: 34px; }
+    h3 { font-size: 21px; margin-bottom: 8px; }
+    .card { background: var(--card); border-radius: 24px; padding: 24px; }
 
-    /* ---------- Apply the palette ---------- */
-    html[data-season] .overlay {
-      background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 70%);
-    }
-    html[data-season] .site-header { border-bottom: 3px solid var(--accent); }
-    html[data-season] .brand-text { color: var(--accent-deep); }
-    html[data-season] .btn.primary { background: var(--accent-deep); }
-    html[data-season] main h2 { color: var(--accent-deep); }
-    html[data-season] main h2::after {
-      content: ""; display: block; width: 48px; height: 3px; margin-top: 8px;
-      border-radius: 3px; background: var(--accent);
-    }
-    html[data-season] .card { border-top: 4px solid var(--accent); }
-    html[data-season] .card h3 { color: var(--accent); }
-    html[data-season] .site-footer { border-top: 3px solid var(--accent); }
+    /* Buttons */
+    .btn { display: inline-block; border-radius: 999px; padding: 15px 26px; font-size: 18px; font-weight: 700; text-decoration: none; background: var(--page); color: var(--ink); transition: transform .15s ease, filter .15s ease; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); color: inherit; }
+    .btn.red { background: var(--accent); color: #fff; }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .btn.white { background: #fff; color: var(--ink); }
+    .btn:focus-visible, .pill-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* Seasonal greeting under the address in the cover photo */
-    .season-tag {
-      display: inline-block; margin: 4px 0 0; padding: 6px 14px; border-radius: 30px;
-      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45);
-      font-weight: 600; letter-spacing: .02em;
-    }
-    .season-tag:empty { display: none; }
-
-    /* ---------- Falling leaves / snow / petals in the cover photo ---------- */
-    .hero { overflow: hidden; }
-    .season-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .season-fx span {
-      position: absolute; top: -40px; opacity: .85;
-      animation: season-fall linear infinite;
-    }
-    @keyframes season-fall {
-      0%   { transform: translate(0, 0) rotate(0deg); }
-      50%  { transform: translate(40px, 35vh) rotate(180deg); }
-      100% { transform: translate(-20px, 70vh) rotate(360deg); opacity: 0; }
-    }
-    html[data-effects="off"] .season-fx { display: none; }
-    @media (prefers-reduced-motion: reduce) { .season-fx { display: none; } }
-
-    /* =========================================================
-       PAGE ANIMATIONS
-       ========================================================= */
-
-    /* 1. Cover photo: logo, title, address and buttons rise in one after another */
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: none; }
-    }
-    @keyframes pop-in {
-      0%   { opacity: 0; transform: scale(.6) rotate(-12deg); }
-      70%  { opacity: 1; transform: scale(1.08) rotate(3deg); }
-      100% { opacity: 1; transform: none; }
-    }
-    .hero-inner .hero-mark  { animation: pop-in .8s cubic-bezier(.2,.8,.2,1) both; }
-    .hero-inner h1          { animation: rise-in .8s .15s cubic-bezier(.2,.8,.2,1) both; }
-    .hero-inner .sub        { animation: rise-in .8s .3s  cubic-bezier(.2,.8,.2,1) both; }
-    .hero-inner .season-tag { animation: rise-in .8s .45s cubic-bezier(.2,.8,.2,1) both; }
-    .hero-inner .cta .btn   { animation: rise-in .7s cubic-bezier(.2,.8,.2,1) both; }
-    .hero-inner .cta .btn:nth-child(1) { animation-delay: .6s; }
-    .hero-inner .cta .btn:nth-child(2) { animation-delay: .7s; }
-    .hero-inner .cta .btn:nth-child(3) { animation-delay: .8s; }
-    .hero-inner .cta .btn:nth-child(4) { animation-delay: .9s; }
-
-    /* Gentle glow on the logo */
-    @keyframes soft-glow {
-      0%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 0 rgba(255,255,255,.0); }
-      50%      { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 10px rgba(255,255,255,.18); }
-    }
-    .hero-inner .hero-mark { animation: pop-in .8s cubic-bezier(.2,.8,.2,1) both, soft-glow 3.5s 1s ease-in-out infinite; }
-
-    /* "Call Now" button pulses gently to draw the eye */
-    @keyframes call-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(255,255,255,.55); }
-      70%  { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
-      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-    }
-    .hero-inner .cta .btn.primary {
-      animation: rise-in .7s .6s cubic-bezier(.2,.8,.2,1) both, call-pulse 2.4s 2s ease-out infinite;
-    }
-
-    /* 2. Buttons lift on hover */
-    .btn { display: inline-block; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
-    .btn:hover, .btn:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,.22); filter: brightness(1.06); }
-    .btn:active { transform: translateY(-1px) scale(.98); }
-
-    /* 3. Cards lift on hover, price rows highlight */
-    .card { transition: transform .25s ease, box-shadow .25s ease; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.09); }
-    .card .row { transition: background-color .2s ease, padding .2s ease; border-radius: 6px; }
-    .grid .card .row:hover { background: var(--accent-soft, #fdf0f0); padding-left: 8px; padding-right: 8px; }
-
-    /* 4. Gallery photos zoom slightly on hover */
-    .gallery img { transition: transform .35s ease, box-shadow .35s ease; cursor: zoom-in; }
-    .gallery img:hover { transform: scale(1.04) rotate(-.6deg); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
-
-    /* Lightbox fades in */
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes zoom-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
-    .lightbox.active { animation: fade-in .25s ease both; }
-    .lightbox.active img { animation: zoom-in .3s ease both; }
-
-    /* 5. Things slide up into view as you scroll (only when JavaScript is on) */
-    .js-anim .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-    .js-anim .reveal.in { opacity: 1; transform: none; }
-    .js-anim .card.reveal.in:hover { transform: translateY(-4px); }
-
-    /* Heading underline grows in */
-    html[data-season] main h2::after { transition: width .8s .2s cubic-bezier(.2,.8,.2,1); }
-    .js-anim main h2.reveal::after { width: 0; }
-    .js-anim main h2.reveal.in::after { width: 48px; }
-
-    /* 6. Announcement bar slides down */
-    @keyframes slide-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
-    .announce-bar.show .announce { animation: slide-down .5s .3s cubic-bezier(.2,.8,.2,1) both; }
-
-    /* 7. Live dot on the "Open now" / "Closed now" tag */
-    @keyframes live-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
-    .open-status::before {
-      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: currentColor; margin-right: 8px; vertical-align: 1px;
-    }
-    .open-status.is-open::before { animation: live-dot 1.6s ease-in-out infinite; }
-
-    /* ---------- Thanksgiving: turkeys strutting across the cover photo ---------- */
-    .turkeys, .xmas-lights { display: none; }
-    html[data-season="thanksgiving"] .turkeys { display: block; }
-    html[data-season="christmas"] .xmas-lights { display: flex; }
-    .turkeys { position: absolute; left: 0; right: 0; bottom: 6px; height: 70px; pointer-events: none; overflow: hidden; }
-    .turkey {
-      position: absolute; bottom: 0; left: 100%;
-      font-size: 46px; line-height: 1;
-      filter: drop-shadow(0 4px 4px rgba(0,0,0,.3));
-      animation: turkey-walk 18s linear infinite;
-    }
-    .turkey > span { display: inline-block; animation: turkey-hop .45s ease-in-out infinite alternate; transform-origin: bottom center; }
-    .turkey.t2 { font-size: 34px; animation-duration: 24s; animation-delay: -9s; bottom: 4px; }
-    .turkey.t2 > span { animation-duration: .38s; }
-    @keyframes turkey-walk {
-      0%   { left: 100%; }
-      100% { left: -80px; }
-    }
-    @keyframes turkey-hop {
-      from { transform: translateY(0) rotate(-4deg); }
-      to   { transform: translateY(-7px) rotate(4deg); }
-    }
-    /* little "gobble!" bubble that pops up now and then */
-    .turkey .gobble {
-      position: absolute; bottom: 100%; left: -6px; white-space: nowrap;
-      font: 700 12px/1 Inter, system-ui, sans-serif; color: #4f2412;
-      background: #fff; padding: 5px 8px; border-radius: 10px;
-      opacity: 0; animation: gobble 6s ease-in-out infinite;
-    }
-    @keyframes gobble {
-      0%, 60%, 100% { opacity: 0; transform: translateY(4px); }
-      66%, 82%      { opacity: 1; transform: none; }
-    }
-
-    /* ---------- Christmas: twinkling string lights ---------- */
-    .xmas-lights {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 1;
-      justify-content: space-around; pointer-events: none;
-      padding: 0 10px; height: 46px;
-      border-top: 3px solid #1d3b26;
-    }
-    .xmas-lights i {
-      position: relative; display: block; width: 12px; height: 20px; margin-top: 6px;
-      border-radius: 50%; background: var(--c);
-      box-shadow: 0 2px 14px 3px var(--c);
-      animation: twinkle 1.6s ease-in-out infinite alternate;
-    }
-    .xmas-lights i:nth-child(even) { margin-top: 14px; }
-    .xmas-lights i::before {
-      content: ""; position: absolute; top: -6px; left: 2px; width: 8px; height: 6px;
-      background: #2d3a2f; border-radius: 2px;
-    }
-    .xmas-lights i:nth-child(4n+1) { --c:#ff3b3b; animation-delay: 0s; }
-    .xmas-lights i:nth-child(4n+2) { --c:#3bdc6a; animation-delay: .4s; }
-    .xmas-lights i:nth-child(4n+3) { --c:#ffd23b; animation-delay: .8s; }
-    .xmas-lights i:nth-child(4n+4) { --c:#4fb3ff; animation-delay: 1.2s; }
-    @keyframes twinkle {
-      from { opacity: 1; filter: brightness(1.15); }
-      to   { opacity: .35; filter: brightness(.7); box-shadow: 0 2px 4px 0 var(--c); }
-    }
-    @media (max-width: 600px) { .xmas-lights i:nth-child(n+13) { display: none; } }
-
-    html[data-effects="off"] .turkeys, html[data-effects="off"] .xmas-lights { display: none; }
-
-    /* Respect visitors who turn off motion on their phone/computer */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js-anim .reveal { opacity: 1; transform: none; }
-    }
-  </style>
-
-  <!-- Styles for the announcement banner and hours box.
-       Kept here so you don't need to change style.css. -->
-  <style>
+    /* Announcement bar */
     .announce-bar { display: none; }
     .announce-bar.show { display: block; }
-    .announce {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 12px 44px 12px 16px; position: relative;
-      font-weight: 600; text-align: center; line-height: 1.4;
-      color: #fff; background: #111;
-      font-family: Inter, system-ui, sans-serif; font-size: 15px;
-    }
+    .announce { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 48px 12px 20px; position: relative; text-align: center; font-size: 15px; font-weight: 600; color: #fff; background: var(--ink); }
+    .announce.closed { background: var(--accent); }
+    .announce.early { background: #B45309; }
     .announce + .announce { border-top: 1px solid rgba(255,255,255,.25); }
-    .announce.closed { background: #c62f2f; }
-    .announce.early  { background: #c2620a; }
-    .announce.info   { background: #111; }
-    .announce .tag {
-      font-size: .75em; letter-spacing: .08em; text-transform: uppercase;
-      background: rgba(255,255,255,.2); padding: 3px 8px; border-radius: 999px;
-      white-space: nowrap;
-    }
-    .announce a { color: #fff; text-decoration: underline; }
-    .announce .x {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-      background: transparent; border: 0; color: #fff; font-size: 22px;
-      cursor: pointer; padding: 4px 8px; line-height: 1;
-    }
+    .announce .tag { background: rgba(255,255,255,.2); border-radius: 999px; padding: 3px 10px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    .announce .x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: #fff; font-size: 22px; cursor: pointer; padding: 6px 10px; }
 
-    .hours-card { max-width: 520px; }
-    .hours-card .row.today {
-      font-weight: 700; background: var(--accent-soft, #fdf0f0); margin: 0 -10px;
-      padding: 6px 10px; border-radius: 8px;
-    }
-    .hours-card .row.today span:first-child::after {
-      content: " (today)"; font-weight: 400; color: var(--muted);
-    }
-    .open-status {
-      display: inline-block; margin: 2px 0 10px; font-weight: 600; font-size: 14px;
-      padding: 6px 12px; border-radius: 30px;
-    }
+    /* Header */
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 48px; height: 48px; border-radius: 999px; background: #fff; object-fit: cover; }
+    .brand span { font-size: 22px; font-weight: 800; letter-spacing: .04em; color: var(--ink); }
+    .site-header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-link { background: #fff; border-radius: 999px; padding: 12px 18px; font-size: 16px; font-weight: 600; text-decoration: none; }
+
+    main { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; padding-bottom: 40px; }
+    section { scroll-margin-top: 16px; }
+
+    /* Intro */
+    .hero { display: flex; flex-wrap: wrap; gap: 32px; padding: 40px; }
+    .hero-text { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+    .hero h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; }
+    .hero p { margin: 0; }
+    .hero .lead { font-size: 19px; color: var(--ink2); }
+    .hero .where { font-size: 17px; font-weight: 600; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .hero-photo { flex: 1 1 340px; min-height: 320px; border-radius: 18px; overflow: hidden; background: var(--line); position: relative; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Open now / Closed now */
+    .open-status { align-self: flex-start; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700; margin: 0; }
     .open-status:empty { display: none; }
-    .open-status.is-open   { color: #1d6b3f; background: #e8f5ec; }
-    .open-status.is-closed { color: #c62f2f; background: #fdeaea; }
-    .walkins { margin: 10px 0 0; }
-    .walkins a, .site-footer a { text-decoration: underline; }
+    .open-status::before { content: "● "; }
+    .open-status.is-open { background: var(--open-bg); color: var(--open-fg); }
+    .open-status.is-closed { background: var(--closed-bg); color: var(--closed-fg); }
+
+    /* Hours */
+    .two { display: flex; flex-wrap: wrap; gap: 16px; }
+    .two > * { flex: 1 1 420px; }
+    .hours h2, .walkins h2 { font-size: 26px; margin-bottom: 10px; }
+    .hours .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; font-size: 17px; }
+    .hours .row span:last-child { font-weight: 600; }
+    .hours .row.today { background: var(--page); border-radius: 12px; font-weight: 700; }
+    .hours .row.today span:first-child::after { content: " (today)"; font-weight: 500; color: var(--muted); }
+    .walkins { background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .walkins h2 { color: #fff; margin: 0; }
+    .walkins p { margin: 0; font-size: 17px; color: #D4D4D8; }
+    .walkins .btn { align-self: flex-start; }
+
+    /* Prices */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; }
+    .price-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .price-row:last-of-type { border-bottom: none; }
+    .price-row b { white-space: nowrap; }
+    .note { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+    small { color: var(--muted); }
+    .policy p { margin: 0 0 8px; font-size: 15px; color: var(--ink2); }
+
+    /* Photos */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .gallery button { padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: zoom-in; background: var(--line); height: 200px; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .gallery button:hover img { transform: scale(1.04); }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 50; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; }
+    .lb-btn { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 999px; width: 52px; height: 52px; font-size: 26px; cursor: pointer; }
+    .lb-prev { left: 14px; top: 50%; } .lb-next { right: 14px; top: 50%; } .lb-close { right: 14px; top: 14px; }
+
+    /* Map */
+    .visit { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px; }
+    .visit iframe { flex: 999 1 420px; height: 300px; border: 0; border-radius: 16px; }
+    .visit-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; padding: 8px 12px; }
+    .visit-text p { margin: 0; font-size: 17px; }
+    .visit-text .btn { align-self: flex-start; }
+
+    footer { background: #fff; padding: 28px 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 15px; color: var(--ink2); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 24px; }
+      .btn { padding: 14px 20px; font-size: 17px; }
+      h2 { font-size: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 
 <body>
 
-  <!-- =========================================================
-       ANNOUNCEMENT BANNER
-       This bar appears at the very top of the page only when there
-       is an announcement for today. To add or change one, edit the
-       ANNOUNCEMENTS list near the bottom of this file.
-       ========================================================= -->
+  <!-- Announcement bar: shows only when there's an announcement for today (edit the list near the bottom) -->
   <div id="announce-bar" class="announce-bar" role="status" aria-live="polite"></div>
 
-  <!-- Header -->
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="https://zennailtn.com/">
-        <img class="brand-logo" src="logo.png" alt="Zen Nail logo">
-        <span class="brand-text">ZEN NAIL</span>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Zen Nail home">
+        <img src="logo.png" alt="">
+        <span>ZEN NAIL</span>
       </a>
-      <nav class="locations">
-        <span class="dot">•</span>
-        <strong>Lexington</strong>
+      <nav aria-label="Sections">
+        <a class="pill-link" href="#hours">Hours</a>
+        <a class="pill-link" href="#services">Prices</a>
+        <a class="pill-link" href="#visit">Visit us</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO with cover photo -->
-  <section class="hero">
-    <div class="overlay"></div>
-    <div class="season-fx" id="season-fx" aria-hidden="true"></div>
-    <div class="xmas-lights" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="turkeys" aria-hidden="true">
-      <div class="turkey t1"><span>🦃</span><b class="gobble">Gobble gobble!</b></div>
-      <div class="turkey t2"><span>🦃</span></div>
-    </div>
-    <div class="wrap hero-inner">
-      <img class="hero-mark" src="logo.png" alt="Zen Nail Logo">
-      <h1>Zen Nail In Lexington, TN</h1>
-      <p class="sub">596 West Church Street · (731) 798-0943</p>
-      <p class="season-tag" id="season-tag"></p>
-      <div class="cta">
-        <a class="btn primary" href="tel:+17317980943">Call Now</a>
-        <a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351">Get Directions</a>
-        <a class="btn outline" href="#services">View Prices</a>
-        <a class="btn social" target="_blank" rel="noopener" href="https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.93z" fill="currentColor"/>
-          </svg>
-          Facebook
-        </a>
-      </div>
-    </div>
-  </section>
-
   <main class="wrap">
 
-    <!-- Hours -->
-    <h2 id="hours">Hours</h2>
-    <section class="card hours-card">
-      <p id="open-status" class="open-status"></p>
-      <div class="row" data-day="1"><span>Monday</span><span class="price">9:00 AM – 6:30 PM</span></div>
-      <div class="row" data-day="2"><span>Tuesday</span><span class="price">9:00 AM – 6:30 PM</span></div>
-      <div class="row" data-day="3"><span>Wednesday</span><span class="price">9:00 AM – 6:30 PM</span></div>
-      <div class="row" data-day="4"><span>Thursday</span><span class="price">9:00 AM – 6:30 PM</span></div>
-      <div class="row" data-day="5"><span>Friday</span><span class="price">9:00 AM – 6:30 PM</span></div>
-      <div class="row" data-day="6"><span>Saturday</span><span class="price">9:00 AM – 6:00 PM</span></div>
-      <div class="row" data-day="0"><span>Sunday</span><span class="price">Closed</span></div>
-      <p class="note walkins">Walk-ins welcome · Call <a href="tel:+17317980943">(731) 798-0943</a></p>
+    <!-- Intro -->
+    <section class="card hero">
+      <div class="hero-text">
+        <p id="open-status" class="open-status"></p>
+        <h1>Zen Nail in Lexington, TN</h1>
+        <p class="lead">Manicures, pedicures and nail enhancements in a calm, clean salon. Walk-ins welcome.</p>
+        <p class="where">596 West Church Street · (731) 798-0943</p>
+        <div class="cta">
+          <a class="btn red" href="tel:+17317980943">Call now</a>
+          <a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351">Get directions</a>
+          <a class="btn" href="#services">View prices</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr">Facebook</a>
+        </div>
+      </div>
+      <div class="hero-photo"><img src="hero.jpg" alt="Inside Zen Nail salon"></div>
     </section>
 
-    <h2 id="services">Services & Pricing</h2>
+    <!-- Hours -->
+    <section id="hours" class="two">
+      <div class="card hours">
+        <h2>Hours</h2>
+        <div class="row" data-day="1"><span>Monday</span><span class="price">9:00 AM – 6:30 PM</span></div>
+        <div class="row" data-day="2"><span>Tuesday</span><span class="price">9:00 AM – 6:30 PM</span></div>
+        <div class="row" data-day="3"><span>Wednesday</span><span class="price">9:00 AM – 6:30 PM</span></div>
+        <div class="row" data-day="4"><span>Thursday</span><span class="price">9:00 AM – 6:30 PM</span></div>
+        <div class="row" data-day="5"><span>Friday</span><span class="price">9:00 AM – 6:30 PM</span></div>
+        <div class="row" data-day="6"><span>Saturday</span><span class="price">9:00 AM – 6:00 PM</span></div>
+        <div class="row" data-day="0"><span>Sunday</span><span class="price">Closed</span></div>
+      </div>
+      <div class="card walkins">
+        <h2>Walk-ins welcome</h2>
+        <p>No appointment needed. Call ahead if you'd like to check the wait.</p>
+        <a class="btn white" href="tel:+17317980943">(731) 798-0943</a>
+      </div>
+    </section>
 
-    <div class="grid">
-      <!-- Manicure -->
-      <section class="card">
-        <h3>Manicure</h3>
-        <div class="row"><span>Regular Polish Only</span><span class="price">$15.00</span></div>
-        <div class="row"><span>Classic Manicure</span><span class="price">$25.00</span></div>
-        <div class="row"><span>Gel Manicure</span><span class="price">$40.00</span></div>
-        <div class="row"><span>Gel Polish Only</span><span class="price">$32.00</span></div>
-        <div class="row"><span>Trim Only</span><span class="price">$10.00</span></div>
-        <div class="row"><span>Nail Art (per nail)</span><span class="price">$5.00 – Up to $40.00</span></div>
-      </section>
+    <!-- Prices -->
+    <section id="services">
+      <h2 style="margin: 16px 0">Services &amp; prices</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="dot" style="background:#F9A8D4"></span>Manicure</h3>
+          <div class="price-row"><span>Regular polish only</span><b>$15</b></div>
+          <div class="price-row"><span>Classic manicure</span><b>$25</b></div>
+          <div class="price-row"><span>Gel manicure</span><b>$40</b></div>
+          <div class="price-row"><span>Gel polish only</span><b>$32</b></div>
+          <div class="price-row"><span>Trim only</span><b>$10</b></div>
+          <div class="price-row"><span>Nail art (per nail)</span><b>$5 – $40</b></div>
+        </div>
 
-      <!-- Pedicure -->
-      <section class="card">
-        <h3>Pedicure</h3>
-        <div class="row"><span>Spa Pedicure</span><span class="price">$42.00</span></div>
-        <div class="row"><span>Deluxe Pedicure – Lavender, Green Tea, Orange, Olive</span><span class="price">$52.00</span></div>
-        <div class="row"><span>Zoya Pedicure</span><span class="price">$62.00</span></div>
-        <div class="row"><span>Zen Signature Pedicure</span><span class="price">$72.00</span></div>
-        <p class="note">Gel add-on for pedicures: +$15.00</p>
-      </section>
+        <div class="card">
+          <h3><span class="dot" style="background:#93C5FD"></span>Pedicure</h3>
+          <div class="price-row"><span>Spa pedicure</span><b>$42</b></div>
+          <div class="price-row"><span>Deluxe pedicure<br><small>Lavender, green tea, orange, olive</small></span><b>$52</b></div>
+          <div class="price-row"><span>Zoya pedicure</span><b>$62</b></div>
+          <div class="price-row"><span>Zen signature pedicure</span><b>$72</b></div>
+          <p class="note">Gel add-on for pedicures: +$15</p>
+        </div>
 
-      <!-- Nail Enhancement -->
-      <section class="card">
-        <h3>Nail Enhancement</h3>
-        <div class="row"><span>Acrylic with Gel Fullset</span><span class="price">$55.00</span></div>
-        <div class="row"><span>Acrylic Fill-in with Gel</span><span class="price">$45.00</span></div>
-        <div class="row"><span>Tap Gel Fullset</span><span class="price">$55.00</span></div>
-        <div class="row"><span>Dip with Soak-off</span><span class="price">$50.00</span></div>
-        <div class="row"><span>Dipping with Tip Fullset</span><span class="price">$55.00</span></div>
-        <div class="row"><span>Luminary Fullset</span><span class="price">$60.00</span></div>
-        <div class="row"><span>Luminary Fill</span><span class="price">$45.00</span></div>
-        <div class="row"><span>Luminary Overlay</span><span class="price">$50.00</span></div>
-        <div class="row"><span>Gel X</span><span class="price">$60.00</span></div>
-        <div class="row"><span>French Gel Manicure</span><span class="price">$50.00</span></div>
-      </section>
+        <div class="card">
+          <h3><span class="dot" style="background:#C4B5FD"></span>Nail enhancement</h3>
+          <div class="price-row"><span>Acrylic with gel full set</span><b>$55</b></div>
+          <div class="price-row"><span>Acrylic fill-in with gel</span><b>$45</b></div>
+          <div class="price-row"><span>Tap gel full set</span><b>$55</b></div>
+          <div class="price-row"><span>Dip with soak-off</span><b>$50</b></div>
+          <div class="price-row"><span>Dipping with tip full set</span><b>$55</b></div>
+          <div class="price-row"><span>Luminary full set</span><b>$60</b></div>
+          <div class="price-row"><span>Luminary fill</span><b>$45</b></div>
+          <div class="price-row"><span>Luminary overlay</span><b>$50</b></div>
+          <div class="price-row"><span>Gel X</span><b>$60</b></div>
+          <div class="price-row"><span>French gel manicure</span><b>$50</b></div>
+        </div>
 
-      <!-- Additional Services -->
-      <section class="card">
-        <h3>Additional Services</h3>
-        <div class="row"><span>Shapes (Almond, Coffin, Tapered Square &amp; Stiletto)</span><span class="price">$5.00</span></div>
-        <div class="row"><span>Adding Tip Extension</span><span class="price">$5.00</span></div>
-        <div class="row"><span>French Tip</span><span class="price">$10.00</span></div>
-        <div class="row"><span>Paraffin Treatment</span><span class="price">$10.00</span></div>
-        <div class="row"><span>Chrome</span><span class="price">$10.00</span></div>
-        <div class="row"><span>Cat-Eye</span><span class="price">$10.00</span></div>
-        <div class="row"><span>Soak Off Acrylic</span><span class="price">$20.00</span></div>
-        <div class="row"><span>Ombre</span><span class="price">$15.00</span></div>
-      </section>
+        <div class="card">
+          <h3><span class="dot" style="background:#FCD34D"></span>Add-ons</h3>
+          <div class="price-row"><span>Shapes (almond, coffin, tapered square, stiletto)</span><b>$5</b></div>
+          <div class="price-row"><span>Adding tip extension</span><b>$5</b></div>
+          <div class="price-row"><span>French tip</span><b>$10</b></div>
+          <div class="price-row"><span>Paraffin treatment</span><b>$10</b></div>
+          <div class="price-row"><span>Chrome</span><b>$10</b></div>
+          <div class="price-row"><span>Cat-eye</span><b>$10</b></div>
+          <div class="price-row"><span>Ombre</span><b>$15</b></div>
+          <div class="price-row"><span>Soak off acrylic</span><b>$20</b></div>
+        </div>
 
-      <!-- Kids Menu -->
-      <section class="card">
-        <h3>Kids Menu</h3>
-        <div class="row"><span>Kid Regular Pedicure</span><span class="price">$25.00 <span class="note">Gel +$10</span></span></div>
-        <div class="row"><span>Kid Regular Manicure</span><span class="price">$20.00 <span class="note">Gel +$10</span></span></div>
-        <div class="row"><span>Gel Polish Only</span><span class="price">$20.00</span></div>
-        <div class="row"><span>Regular Polish Only</span><span class="price">$15.00</span></div>
-        <p class="note">Complimentary drinks: Water, Coke, Sprite, Diet Coke, Dr Pepper, Red &amp; White Wine.</p>
-      </section>
+        <div class="card">
+          <h3><span class="dot" style="background:#86EFAC"></span>Kids</h3>
+          <div class="price-row"><span>Kid regular pedicure <small>gel +$10</small></span><b>$25</b></div>
+          <div class="price-row"><span>Kid regular manicure <small>gel +$10</small></span><b>$20</b></div>
+          <div class="price-row"><span>Gel polish only</span><b>$20</b></div>
+          <div class="price-row"><span>Regular polish only</span><b>$15</b></div>
+          <p class="note">Complimentary drinks: water, Coke, Sprite, Diet Coke, Dr Pepper, red &amp; white wine.</p>
+        </div>
 
-      <!-- Policy -->
-      <section class="card">
-        <h3>Policy</h3>
-        <ul class="policy">
-          <li>We may refuse or stop service for rude or disruptive behavior.</li>
-          <li>Please share any health concerns, including diabetes, before we begin.</li>
-          <li>We are not liable for lost or stolen items or gift cards.</li>
-          <li>Services are non-refundable; we will work to resolve any issues.</li>
-          <li>Prices are listed—confirm with your nail tech beforehand.</li>
-          <li>Please provide advance notice for cancellations.</li>
-          <li>If you’re unsatisfied, notify the manager immediately so we can help.</li>
-          <li class="note">Credit &amp; Debit Card Fee $1.75.</li>
-        </ul>
-      </section>
-    </div>
+        <div class="card policy">
+          <h3>Good to know</h3>
+          <p>Please share any health concerns, including diabetes, before we begin.</p>
+          <p>Prices are listed; please confirm with your nail tech beforehand.</p>
+          <p>Services are non-refundable; if you're unhappy, tell the manager right away and we'll make it right.</p>
+          <p>Please give advance notice for cancellations. We may refuse or stop service for rude or disruptive behavior. We're not liable for lost or stolen items or gift cards.</p>
+          <p style="font-weight:700;color:var(--ink)">Credit &amp; debit card fee: $1.75</p>
+        </div>
+      </div>
+    </section>
 
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <img src="Gallery1.jpeg" alt="Green neon wall" data-index="0" loading="lazy" onclick="openLightboxByIndex(0)">
-      <img src="Gallery2.jpeg" alt="Nail polish wall" data-index="1" loading="lazy" onclick="openLightboxByIndex(1)">
-      <img src="Gallery3.jpeg" alt="More polish shelves" data-index="2" loading="lazy" onclick="openLightboxByIndex(2)">
-      <img src="Gallery4.jpeg" alt="Pedicure chairs row" data-index="3" loading="lazy" onclick="openLightboxByIndex(3)">
-    </div>
+    <!-- Photos + map -->
+    <section id="visit">
+      <h2 style="margin: 16px 0">Inside Zen Nail</h2>
+      <div class="gallery">
+        <button type="button" onclick="openPhoto(0)" aria-label="Open photo: green neon wall"><img src="Gallery1.jpeg" alt="Green neon wall" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(1)" aria-label="Open photo: nail polish wall"><img src="Gallery2.jpeg" alt="Nail polish wall" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(2)" aria-label="Open photo: more polish shelves"><img src="Gallery3.jpeg" alt="More polish shelves" loading="lazy"></button>
+        <button type="button" onclick="openPhoto(3)" aria-label="Open photo: pedicure chairs"><img src="Gallery4.jpeg" alt="Pedicure chairs row" loading="lazy"></button>
+      </div>
 
-    <!-- Lightbox overlay -->
-    <div id="lightbox" class="lightbox" aria-hidden="true">
-      <button class="lb-btn lb-prev" aria-label="Previous image" onclick="prevImage(event)">&#10094;</button>
-      <img id="lightbox-img" src="" alt="Salon photo">
-      <button class="lb-btn lb-next" aria-label="Next image" onclick="nextImage(event)">&#10095;</button>
-      <button class="lb-btn lb-close" aria-label="Close" onclick="closeLightbox(event)">×</button>
-    </div>
-
-    <!-- Embedded Google Map -->
-    <div style="margin-top:18px;">
-      <iframe
-        title="Map to Zen Nail, 596 West Church Street, Lexington TN"
-        src="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351&output=embed"
-        width="100%" height="300" style="border:0" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
+      <div class="card visit" style="margin-top:16px">
+        <iframe title="Map to Zen Nail, 596 West Church Street, Lexington TN"
+          src="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="visit-text">
+          <h3>Find us</h3>
+          <p>596 West Church Street<br>Lexington, TN 38351</p>
+          <a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps?q=596+West+Church+Street,+Lexington+TN+38351">Get directions</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- Photo viewer -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" onclick="closePhoto(event)">
+    <button class="lb-btn lb-prev" aria-label="Previous photo" onclick="stepPhoto(event, -1)">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Salon photo">
+    <button class="lb-btn lb-next" aria-label="Next photo" onclick="stepPhoto(event, 1)">&#10095;</button>
+    <button class="lb-btn lb-close" aria-label="Close" onclick="closePhoto(event, true)">×</button>
+  </div>
+
+  <footer>
     <div class="wrap">
-      <p><img class="footer-logo" src="logo.png" alt="Zen Nail logo" width="28"> ©GLG <span id="y"></span> Zen Nail • Lexington, TN</p>
-      <p>596 West Church Street, Lexington, TN 38351 · <a href="tel:+17317980943">(731) 798-0943</a></p>
+      <span><b style="color:var(--ink)">ZEN NAIL</b> · 596 West Church Street, Lexington, TN 38351 · <a href="tel:+17317980943">(731) 798-0943</a></span>
+      <span>© GLG <span id="y"></span> · Zen Nail</span>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 
   <script>
   /* =================================================================
@@ -553,20 +339,16 @@
 
      type:  "closed"  -> red bar     (closed all day)
             "early"   -> orange bar  (closing early / opening late)
-            "info"    -> green bar   (anything else: specials, news)
+            "info"    -> black bar   (anything else: specials, news)
 
      closeAt (optional, "early" only): the time you close that day,
             in 24-hour format, e.g. "15:00" for 3 PM. The hours box
-            will then show "Closed" after that time.
+            will then show the early closing time.
 
      To add one: copy an example line, remove the // at the front,
      and change the dates and message. Keep the comma at the end.
      ================================================================= */
   const ANNOUNCEMENTS = [
-    // Thanksgiving: heads-up notice from now until Wednesday, then closed on the day
-    { from: "2026-11-23", to: "2026-11-25", type: "info",   message: "We will be closed Thursday, November 26 for Thanksgiving." },
-    { from: "2026-11-26", to: "2026-11-26", type: "closed", message: "Closed today for Thanksgiving. Happy Thanksgiving!" },
-
     // Christmas: heads-up notice the week before, then closed on the day
     { from: "2026-12-19", to: "2026-12-24", type: "info",   message: "We will be closed Friday, December 25 for Christmas." },
     { from: "2026-12-25", to: "2026-12-25", type: "closed", message: "Closed today for Christmas. Merry Christmas!" },
@@ -576,65 +358,38 @@
     // { from: "2026-12-01", to: "2026-12-31", type: "info",   message: "Gift cards available — the perfect holiday gift!" },
   ];
 
-  /* =================================================================
-     SEASONAL GREETINGS — the short message shown on the cover photo.
-     Change the wording any time, or use "" to show nothing.
-     ================================================================= */
-  const SEASON_GREETINGS = {
-    spring: "🌸 Fresh spring colors are here",
-    summer: "☀️ Sandal season — book your pedicure",
-    fall:         "🍂 Cozy fall shades now in",
-    thanksgiving: "🦃 Happy Thanksgiving from Zen Nail!",
-    christmas:    "🎄 Merry Christmas! Gift cards make the perfect present",
-    winter: "❄️ Holiday sparkle & gift cards available"
-  };
-
   /* ---------------- No need to edit below this line ---------------- */
 
-  // Scroll animations: headings, cards and photos slide up as they come into view
-  (function () {
-    if (!("IntersectionObserver" in window)) return;
-    const items = document.querySelectorAll("main h2, main .card, .gallery img, main iframe");
-    items.forEach(el => el.classList.add("reveal"));
-    // Stagger items that sit side by side
-    document.querySelectorAll(".grid, .gallery").forEach(group => {
-      Array.from(group.children).forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.12 + "s"; });
-    });
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-          // Clear the delay afterwards so hover effects stay snappy
-          setTimeout(() => { e.target.style.transitionDelay = ""; }, 1200);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(el => io.observe(el));
-  })();
+  // Year in the footer
+  document.getElementById("y").textContent = new Date().getFullYear();
 
-  (function () {
-    const season = document.documentElement.getAttribute("data-season") || "fall";
-    const tag = document.getElementById("season-tag");
-    if (tag) tag.textContent = SEASON_GREETINGS[season] || "";
+  // ----- Photo viewer -----
+  const PHOTOS = ["Gallery1.jpeg", "Gallery2.jpeg", "Gallery3.jpeg", "Gallery4.jpeg"];
+  let photoIndex = 0;
+  function showPhoto() { document.getElementById("lightbox-img").src = PHOTOS[photoIndex]; }
+  function openPhoto(i) {
+    photoIndex = i; showPhoto();
+    const box = document.getElementById("lightbox");
+    box.classList.add("active"); box.setAttribute("aria-hidden", "false");
+    box.querySelector(".lb-close").focus();
+  }
+  function closePhoto(e, force) {
+    if (!force && e.target.id !== "lightbox") return;   // clicking the photo itself doesn't close
+    const box = document.getElementById("lightbox");
+    box.classList.remove("active"); box.setAttribute("aria-hidden", "true");
+  }
+  function stepPhoto(e, step) {
+    e.stopPropagation();
+    photoIndex = (photoIndex + step + PHOTOS.length) % PHOTOS.length; showPhoto();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("lightbox").classList.contains("active")) return;
+    if (e.key === "Escape") closePhoto(e, true);
+    if (e.key === "ArrowRight") stepPhoto(e, 1);
+    if (e.key === "ArrowLeft") stepPhoto(e, -1);
+  });
 
-    const fx = document.getElementById("season-fx");
-    const icons = { fall: ["🍂", "🍁", "🍂"], thanksgiving: ["🍂", "🍁", "🍂"], christmas: ["❄", "❅", "❆"], winter: ["❄", "❅", "❆"], spring: ["🌸", "🌸", "💮"], summer: ["✦", "✧", "✦"] };
-    if (fx && icons[season]) {
-      const pick = icons[season];
-      let html = "";
-      for (let i = 0; i < 14; i++) {
-        const left = (i * 7.3 + Math.random() * 5) % 100;
-        const size = 14 + Math.random() * 14;
-        const dur = 9 + Math.random() * 8;
-        const delay = -Math.random() * dur;
-        const color = season === "winter" || season === "christmas" || season === "summer" ? "color:#fff;" : "";
-        html += '<span style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;' + color + '">' + pick[i % pick.length] + "</span>";
-      }
-      fx.innerHTML = html;
-    }
-  })();
-
+  // ----- Announcements + hours + Open now / Closed now -----
   (function () {
     // Regular weekly hours (0 = Sunday). null = closed.
     const HOURS = {
@@ -671,9 +426,9 @@
     const now = nowCentral();
     const active = ANNOUNCEMENTS.filter(a => a && a.from && a.message && now.date >= a.from && now.date <= (a.to || a.from));
 
-    // ----- Banner -----
+    // Banner
     const bar = document.getElementById("announce-bar");
-    const labels = { closed: "Closed", early: "Early Close", info: "Notice" };
+    const labels = { closed: "Closed", early: "Early close", info: "Notice" };
     if (bar && active.length) {
       bar.innerHTML = active.map(a => {
         const type = labels[a.type] ? a.type : "info";
@@ -690,13 +445,11 @@
       }));
     }
 
-    // ----- Hours box: highlight today + open/closed status -----
-    const todayRow = document.querySelector('.hours-card .row[data-day="' + now.day + '"]');
+    // Highlight today in the hours box
+    const todayRow = document.querySelector('.hours .row[data-day="' + now.day + '"]');
     if (todayRow) todayRow.classList.add("today");
 
     const status = document.getElementById("open-status");
-    if (!status) return;
-
     let hours = HOURS[now.day];
     const closedToday = active.find(a => a.type === "closed");
     const earlyToday = active.find(a => a.type === "early" && a.closeAt);
@@ -716,7 +469,6 @@
       status.textContent = "Open now · until " + fmt12(hours[1]);
       status.className = "open-status is-open";
     } else {
-      // Find the next time we open
       let msg = "Closed now";
       if (hours && now.time < hours[0]) {
         msg += " · opens today at " + fmt12(hours[0]);
