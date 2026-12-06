@@ -47,6 +47,29 @@
   }
   </script>
 
+  <!-- =========================================================
+       CHRISTMAS DECORATIONS
+       Show automatically from the day after Thanksgiving through
+       December 26 (Lexington time): string lights, gentle snow on
+       the photo, and a Merry Christmas greeting.
+       To always show them put "on" between the quotes, to hide
+       them put "off". Leave "auto" for automatic.
+       ========================================================= -->
+  <script>
+    const CHRISTMAS = "auto";
+
+    (function () {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date()).reduce(function (o, x) { o[x.type] = Number(x.value); return o; }, {});
+      var nov1 = new Date(Date.UTC(p.year, 10, 1)).getUTCDay();
+      var thanksgiving = 1 + ((4 - nov1 + 7) % 7) + 21;      // 4th Thursday of November
+      var season = (p.month === 11 && p.day > thanksgiving) || (p.month === 12 && p.day <= 26);
+      if (CHRISTMAS === "on" || (CHRISTMAS === "auto" && season)) {
+        document.documentElement.classList.add("christmas");
+      }
+    })();
+  </script>
+
   <style>
     /* ---------- Colors: the same plain look as the Gloomin GO POS ---------- */
     :root {
@@ -156,6 +179,37 @@
     footer { background: #fff; padding: 28px 0; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 15px; color: var(--ink2); }
 
+    /* ---------- Christmas (only when <html class="christmas">) ---------- */
+    .xmas-lights, .snow, .xmas-greeting { display: none; }
+    .christmas .xmas-lights {
+      display: flex; justify-content: space-around; height: 34px; padding: 0 8px;
+      background: linear-gradient(#1F3B2A, #1F3B2A) top / 100% 3px no-repeat;
+    }
+    .xmas-lights i {
+      display: block; width: 11px; height: 18px; margin-top: 5px; border-radius: 50%;
+      background: var(--c); box-shadow: 0 2px 12px 2px var(--c);
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+    }
+    .xmas-lights i:nth-child(even) { margin-top: 11px; }
+    .xmas-lights i:nth-child(4n+1) { --c: #EF4444; }
+    .xmas-lights i:nth-child(4n+2) { --c: #22C55E; animation-delay: .4s; }
+    .xmas-lights i:nth-child(4n+3) { --c: #FACC15; animation-delay: .8s; }
+    .xmas-lights i:nth-child(4n+4) { --c: #60A5FA; animation-delay: 1.2s; }
+    @keyframes twinkle { to { opacity: .35; box-shadow: 0 2px 4px 0 var(--c); } }
+    @media (max-width: 600px) { .xmas-lights i:nth-child(n+13) { display: none; } }
+
+    .christmas .snow { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .snow span { position: absolute; top: -20px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.25); animation: snowfall linear infinite; }
+    @keyframes snowfall { to { transform: translate(24px, 380px) rotate(240deg); opacity: 0; } }
+
+    .christmas .xmas-greeting {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: #FEE2E2; color: #991B1B; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700;
+    }
+    .christmas .hero { box-shadow: inset 0 4px 0 #C8311C; }
+
+    @media (prefers-reduced-motion: reduce) { .xmas-lights i, .snow span { animation: none; } .snow { display: none !important; } }
+
     @media (max-width: 600px) {
       .hero { padding: 24px; }
       .btn { padding: 14px 20px; font-size: 17px; }
@@ -169,6 +223,9 @@
 
   <!-- Announcement bar: shows only when there's an announcement for today (edit the list near the bottom) -->
   <div id="announce-bar" class="announce-bar" role="status" aria-live="polite"></div>
+
+  <!-- Christmas string lights -->
+  <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <header class="site-header">
     <div class="wrap">
@@ -190,6 +247,7 @@
     <section class="card hero">
       <div class="hero-text">
         <p id="open-status" class="open-status"></p>
+        <p class="xmas-greeting" style="margin:0">🎄 Merry Christmas! Gift cards make the perfect present</p>
         <h1>Zen Nail in Lexington, TN</h1>
         <p class="lead">Manicures, pedicures and nail enhancements in a calm, clean salon. Walk-ins welcome.</p>
         <p class="where">596 West Church Street · (731) 798-0943</p>
@@ -200,7 +258,7 @@
           <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1D646t1uJL/?mibextid=wwXIfr">Facebook</a>
         </div>
       </div>
-      <div class="hero-photo"><img src="hero.jpg" alt="Inside Zen Nail salon"></div>
+      <div class="hero-photo"><img src="hero.jpg" alt="Inside Zen Nail salon"><div class="snow" id="snow" aria-hidden="true"></div></div>
     </section>
 
     <!-- Hours -->
@@ -359,6 +417,21 @@
   ];
 
   /* ---------------- No need to edit below this line ---------------- */
+
+  // Christmas snow on the cover photo
+  (function () {
+    const snow = document.getElementById("snow");
+    if (!snow || !document.documentElement.classList.contains("christmas")) return;
+    const flakes = ["❄", "❅", "❆"];
+    let html = "";
+    for (let i = 0; i < 16; i++) {
+      const left = (i * 6.5 + Math.random() * 5) % 100;
+      const size = 12 + Math.random() * 12;
+      const dur = 7 + Math.random() * 6;
+      html += '<span style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + (-Math.random() * dur) + 's">' + flakes[i % 3] + "</span>";
+    }
+    snow.innerHTML = html;
+  })();
 
   // Year in the footer
   document.getElementById("y").textContent = new Date().getFullYear();
